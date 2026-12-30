@@ -1,0 +1,12 @@
+{
+    "Name": "Love Live Hair",
+    "Author": "chambior",
+    "Version": "1.0.0",
+    "Description": "Adds a hand-drawn side ponytail hairstyle inspired by Love Live!",
+    "UniqueID": "chambior.LoveLiveHair",
+    "UpdateKeys": [ "GitHub:chambior/love-live-hair" ],
+    "ContentPackFor": {
+        "UniqueID": "Pathoschild.ContentPatcher",
+        "MinimumVersion": "2.9.0"
+    }
+}

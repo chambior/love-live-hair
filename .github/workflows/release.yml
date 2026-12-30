@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Vérifier la version, créer le zip et la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .Version "[CP] Love Live Hair/manifest.json")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Le tag $GITHUB_REF_NAME ne correspond pas à la version $version du manifest"
+            exit 1
+          fi
+          zip -r "LoveLiveHair-$version.zip" "[CP] Love Live Hair"
+          gh release create "$GITHUB_REF_NAME" "LoveLiveHair-$version.zip" --title "Love Live Hair $version" --generate-notes

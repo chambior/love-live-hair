@@ -1,0 +1,18 @@
+{
+    "Format": "2.9.0",
+    "Changes": [
+        {
+            "Action": "Load",
+            "Target": "Characters/Farmer/chambior_LoveLiveHair",
+            "FromFile": "assets/hairstyles.png"
+        },
+        {
+            // texture / X / Y / sprite gauche distinct / coiffure sous un chapeau / base chauve
+            "Action": "EditData",
+            "Target": "Data/HairData",
+            "Entries": {
+                "91009": "chambior_LoveLiveHair/0/0/true/-1/true"
+            }
+        }
+    ]
+}
